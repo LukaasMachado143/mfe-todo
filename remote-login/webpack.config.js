@@ -2,7 +2,7 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { ModuleFederationPlugin } = require("webpack").container;
 
 module.exports = {
-  entry: "./src/bootstrap.tsx",
+  entry: "./src/index.tsx",
   mode: "development",
   devServer: {
     port: 3001,
@@ -24,9 +24,18 @@ module.exports = {
       name: "remote_login",
       filename: "remoteEntry.js",
       exposes: {
-        "./Login": "./src/login",
+        "./Login": "./src/Login",
       },
-      shared: { react: { singleton: true }, "react-dom": { singleton: true } },
+      shared: {
+        react: {
+          singleton: true,
+          requiredVersion: false,
+        },
+        "react-dom": {
+          singleton: true,
+          requiredVersion: false,
+        },
+      },
     }),
     new HtmlWebpackPlugin({
       template: "./public/index.html",

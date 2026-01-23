@@ -1,2 +1,5 @@
-import Login from "./login";
-export default Login;
+import Login from "./Login";
+import { createRoot } from "react-dom/client";
+
+const root = createRoot(document.getElementById("root")!);
+root.render(<Login onLogin={() => {}} />);

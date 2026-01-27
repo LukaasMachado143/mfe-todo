@@ -1,4 +1,4 @@
-import Login from "./Login";
+import Login from "./pages/login";
 import { createRoot } from "react-dom/client";
 
 const root = createRoot(document.getElementById("root")!);

@@ -17,6 +17,27 @@ module.exports = {
         use: "ts-loader",
         exclude: /node_modules/,
       },
+      {
+        test: /\.module\.scss$/,
+        use: [
+          "style-loader",
+          {
+            loader: "css-loader",
+            options: {
+              esModule: false,
+              modules: {
+                localIdentName: "[name]__[local]___[hash:base64:5]",
+              },
+            },
+          },
+          "sass-loader",
+        ],
+      },
+      {
+        test: /\.scss$/,
+        exclude: /\.module\.scss$/,
+        use: ["style-loader", "css-loader", "sass-loader"],
+      },
     ],
   },
   plugins: [
@@ -24,7 +45,7 @@ module.exports = {
       name: "remote_login",
       filename: "remoteEntry.js",
       exposes: {
-        "./Login": "./src/Login",
+        "./Login": "./src/pages/login/index.tsx",
       },
       shared: {
         react: {
